@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Math Calculator</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family: Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+padding-top:40px;
+}
+
+.container{
+background:#1e293b;
+width:500px;
+margin:auto;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 15px black;
+}
+
+input{
+width:85%;
+padding:12px;
+margin:15px;
+font-size:18px;
+border-radius:6px;
+border:none;
+}
+
+button{
+padding:10px 20px;
+margin:5px;
+font-size:16px;
+cursor:pointer;
+border:none;
+border-radius:6px;
+background:#38bdf8;
+color:black;
+}
+
+button:hover{
+background:#0ea5e9;
+}
+
+.keyboard button{
+width:60px;
+margin:4px;
+}
+
+#result{
+margin-top:20px;
+font-size:20px;
+}
+
+canvas{
+margin-top:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Math Calculator</h2>
+
+<input id="expr" placeholder="example: x^3 + 2*x">
+
+<br>
+
+<button onclick="derivative()">Derivative</button>
+<button onclick="integral()">Integration</button>
+<button onclick="graph()">Graph</button>
+
+<div id="result"></div>
+
+<div class="keyboard">
+
+<h3>Math Keyboard</h3>
+
+<button onclick="add('x')">x</button>
+<button onclick="add('^')">^</button>
+<button onclick="add('+')">+</button>
+<button onclick="add('-')">-</button>
+<button onclick="add('*')">*</button>
+<button onclick="add('/')">/</button>
+
+<button onclick="add('sin(')">sin</button>
+<button onclick="add('cos(')">cos</button>
+<button onclick="add('tan(')">tan</button>
+
+</div>
+
+<canvas id="chart"></canvas>
+
+</div>
+
+<script>
+
+function add(value){
+document.getElementById("expr").value+=value
+}
+
+function derivative(){
+
+let expr=document.getElementById("expr").value
+
+try{
+
+let result=math.derivative(expr,'x').toString()
+
+document.getElementById("result").innerHTML="Derivative: "+result
+
+}
+
+catch{
+
+document.getElementById("result").innerHTML="Error in expression"
+
+}
+
+}
+
+function integral(){
+
+let expr=document.getElementById("expr").value
+
+document.getElementById("result").innerHTML="Integral: ∫("+expr+") dx"
+
+}
+
+function graph(){
+
+let expr=document.getElementById("expr").value
+
+let x=[]
+let y=[]
+
+for(let i=-10;i<=10;i+=0.5){
+
+x.push(i)
+
+try{
+
+y.push(math.evaluate(expr,{x:i}))
+
+}
+
+catch{
+
+y.push(null)
+
+}
+
+}
+
+new Chart(document.getElementById("chart"),{
+
+type:"line",
+
+data:{
+
+labels:x,
+
+datasets:[{
+
+label:"f(x)",
+
+data:y
+
+}]
+
+}
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
